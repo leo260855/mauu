@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>🎀 Regalos Paulina 🎀</title>
+    <!-- Importar estilos -->
+    <link rel="stylesheet" href="style.html">
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600&family=Comic+Neue&family=Dancing+Script&display=swap" rel="stylesheet" />
+</head>
+
+<body>
+    <!-- Encabezado -->
+    <div id="header">
+        <!-- Aquí se insertará header.html -->
+    </div>
+
+    <!-- Contenido principal -->
+    <section id="imagen">
+        <h2> Logotipo de Nuestro Negocio</h2>
+        <img src="logo.jpg" alt="Regalos Paulina - Logotipo" />
+        <p class="slogan">Todo aquí nace de un simple sueño. </p>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- Pie de página -->
+    <div id="footer">
+        <!-- Aquí se insertará footer.html -->
+    </div>
+
+    <script>
+    // Cargar header y footer automáticamente (si usas navegador local o servidor)
+    fetch('header.html').then(res => res.text()).then(data => document.getElementById('header').innerHTML = data);
+    fetch('footer.html').then(res => res.text()).then(data => document.getElementById('footer').innerHTML = data);
+    </script>
+
+
+
+</section>
+</body>
+</html>
+

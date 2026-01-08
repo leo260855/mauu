@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Catálogo - Regalos Paulina</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+  <h1 class="titulo-principal">🎀 Regalos Paulina 🎀</h1>
+<nav>
+  <a href="./index.html">Inicio</a> |
+  <a href="./catalogo.html">Catálogo</a> |
+  <a href="./pedido.html">Pedido</a> |
+  <a href="./footer.html">Contacto</a>
+</nav>
+
+</header>
+
+<!-- ============================= -->
+<!--       CATÁLOGO PRINCIPAL      -->
+<!-- ============================= -->
+<section id="catalogo">
+  <h2>Catálogo de Productos</h2>
+  <p>Elige una categoría para ver más </p>
+  <div id="lista-categorias" class="catalogo"></div>
+</section>
+
+<!-- ============================= -->
+<!--       SUBCATEGORÍAS           -->
+<!-- ============================= -->
+<section id="subcategorias" style="display:none;">
+  <h2 id="titulo-subcat"></h2>
+  <div id="lista-subcat" class="catalogo"></div>
+
+  <button class="boton" onclick="volverCategorias()">⬅ Volver</button>
+</section>
+
+<!-- ============================= -->
+<!--       GALERÍA INDIVIDUAL      -->
+<!-- ============================= -->
+<section id="galeria" style="display:none;">
+  <h2 id="titulo-galeria"></h2>
+  <div id="lista-galeria" class="catalogo"></div>
+
+  <button class="boton" onclick="volverSubcategorias()">⬅ Volver</button>
+</section>
+
+<script>
+/* =====================================
+   NIVEL 1 — CATEGORÍAS
+===================================== */
+const productos = {
+  peluches: {
+    nombre: "Peluches",
+    descripcion: "Tiernos peluches para regalar y abrazar",
+    imagen: "img/peluches.jpg",
+    subtipos: {
+      grande: {
+        nombre: "Peluche grande ",
+        precio: "$480 MXN",
+        modelos: [
+          { nombre: "Modelo 1", imagen: "img/peluchegrande.jpg" },
+          { nombre: "Modelo 2", imagen: "img/peluchegrande2.jpg" },
+          { nombre: "Modelo 3", imagen: "img/peluchegrande3.jpg" }
+        ]
+      },
+      mediano: {
+        nombre: "Peluche mediano",
+        precio: "$350 MXN",
+        modelos: [
+          { nombre: "Modelo 1", imagen: "img/peluchemediano.jpg" },
+          { nombre: "Modelo 2", imagen: "img/peluchemediano2.jpg" },
+          { nombre: "Modelo 3", imagen: "img/peluchemediano3.jpg" }
+        ]
+      },
+      pequeño: {
+        nombre: "Peluche pequeño ",
+        precio: "$250 MXN",
+        modelos: [
+          { nombre: "Modelo 1", imagen: "img/peluchechico.jpg" },
+          { nombre: "Modelo 2", imagen: "img/peluchechico2.jpg" },
+          { nombre: "Modelo 3", imagen: "img/peluchechico3.jpg" }
+        ]
+      }
+    }
+  },
+
+  dulceros: {
+    nombre: "Dulceros",
+    descripcion: "Dulceros personalizados con temática divertida",
+    imagen: "img/dulceros.jpg",
+    subtipos: {
+      temporada: {
+        nombre: "Dulcero de temporada",
+        precio: "$85 MXN",
+        modelos: [
+          { nombre: "Modelo 1", imagen: "img/dulcerosdetemporada.jpg" },
+          { nombre: "Modelo 2", imagen: "img/dulcerosdetemporada2.jpg" }
+        ]
+      },
+      infantil: {
+        nombre: "Dulcero infantil ",
+        precio: "$75 MXN",
+        modelos: [
+          { nombre: "Modelo 1", imagen: "img/dulcerosinfantiles.jpg" },
+          { nombre: "Modelo 2", imagen: "img/dulcerosinfantiles2.jpg" }
+        ]
+      },
+      clasico: {
+        nombre: "Dulcero clásico",
+        precio: "$85 MXN",
+        modelos: [
+          { nombre: "Modelo 1", imagen: "img/dulcerosclasicos.jpg" },
+          { nombre: "Modelo 2", imagen: "img/dulcerosclasicos2.jpg" }
+        ]
+      }
+    }
+  },
+
+  cajas: {
+    nombre: "Cajas de regalo",
+    descripcion: "Cajas bonitas para toda ocasión",
+    imagen: "img/cajas.jpg",
+    subtipos: {
+      grande: {
+        nombre: "Caja grande",
+        precio: "$400 MXN",
+        modelos: [
+          { nombre: "Modelo 1", imagen: "img/cajagrande.jpg" },
+          { nombre: "Modelo 2", imagen: "img/cajagrande2.jpg" }
+        ]
+      },
+      mediana: {
+        nombre: "Caja mediana ",
+        precio: "$290 MXN",
+        modelos: [
+          { nombre: "Modelo 1", imagen: "img/cajamediana.jpg" },
+          { nombre: "Modelo 2", imagen: "img/cajamediana2.jpg" }
+        ]
+      },
+      chica: {
+        nombre: "Caja chica",
+        precio: "$100 MXN",
+        modelos: [
+          { nombre: "Modelo 1", imagen: "img/cajapequeña.jpg" },
+          { nombre: "Modelo 2", imagen: "img/cajapequeña2.jpg" }
+        ]
+      }
+    }
+  }
+};
+
+/* =====================================
+   MOSTRAR CATEGORÍAS
+===================================== */
+const contCategorias = document.getElementById("lista-categorias");
+for (let cat in productos) {
+  const c = productos[cat];
+  contCategorias.innerHTML += `
+    <div class="producto" onclick="verSubcategorias('${cat}')">
+      <img src="${c.imagen}">
+      <h3>${c.nombre}</h3>
+      <p>${c.descripcion}</p>
+      <button class="boton">Ver tipos</button>
+    </div>
+  `;
+}
+
+/* =====================================
+   MOSTRAR SUBCATEGORÍAS
+===================================== */
+function verSubcategorias(cat) {
+  document.getElementById("catalogo").style.display = "none";
+  document.getElementById("subcategorias").style.display = "block";
+
+  const subcat = productos[cat].subtipos;
+  document.getElementById("titulo-subcat").textContent = productos[cat].nombre;
+
+  let html = "";
+  for (let key in subcat) {
+    const s = subcat[key];
+    html += `
+      <div class="producto" onclick="verGaleria('${cat}', '${key}')">
+        <h3>${s.nombre}</h3>
+        <p>${s.precio}</p>
+        <button class="boton">Ver modelos</button>
+      </div>
+    `;
+  }
+  document.getElementById("lista-subcat").innerHTML = html;
+}
+
+/* =====================================
+   MOSTRAR GALERÍA DE MODELOS
+===================================== */
+function verGaleria(cat, subcat) {
+  document.getElementById("subcategorias").style.display = "none";
+  document.getElementById("galeria").style.display = "block";
+
+  const modelos = productos[cat].subtipos[subcat].modelos;
+  document.getElementById("titulo-galeria").textContent = productos[cat].subtipos[subcat].nombre;
+
+  let html = "";
+  modelos.forEach(m => {
+    
+    html += `
+      <div class="producto">
+        <img src="${m.imagen}">
+        <h3>${m.nombre}</h3>
+        <button class="boton" onclick="agregarAlCarrito('${m.nombre}', '${m.imagen}', '${productos[cat].subtipos[subcat].precio}')">
+          Agregar
+        </button>
+      </div>
+`;
+
+  });
+
+  document.getElementById("lista-galeria").innerHTML = html;
+}
+
+/* =====================================
+   BOTONES VOLVER
+===================================== */
+function volverCategorias() {
+  document.getElementById("subcategorias").style.display = "none";
+  document.getElementById("catalogo").style.display = "block";
+}
+
+function volverSubcategorias() {
+  document.getElementById("galeria").style.display = "none";
+  document.getElementById("subcategorias").style.display = "block";
+}
+function agregarAlCarrito(nombre, imagen, precio) {
+  const carrito = JSON.parse(localStorage.getItem("carrito")) || [];
+
+  carrito.push({
+    nombre: nombre,
+    imagen: imagen,
+    precio: precio
+  });
+
+  localStorage.setItem("carrito", JSON.stringify(carrito));
+
+  alert("Producto agregado al carrito 🛒");
+}
+
+</script>
+
+</body>
+</html>

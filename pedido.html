@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>💌 Pedido - Regalos Paulina</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1 class="titulo-principal">🎀 Regalos Paulina 🎀</h1>
+    <nav>
+      <a href="./index.html">Inicio</a> |
+      <a href="./catalogo.html">Catálogo</a> |
+      <a href="./pedido.html">Pedido</a> |
+      <a href="./footer.html">Contacto</a>
+    </nav>
+  </header>
+
+  <!-- SECCIÓN DEL CARRITO -->
+  <section id="resumen">
+    <h2>🛒 Productos en tu carrito</h2>
+    <div id="productos-carrito"></div>
+  </section>
+
+  <!-- FORMULARIO DE PEDIDO -->
+  <section id="pedido">
+    <h2> Completa tu pedido </h2>
+    <form id="form-pedido">
+      <label> Nombre completo:</label><br>
+      <input type="text" placeholder="Tu nombre" required><br><br>
+
+      <label>Fecha del pedido:</label><br>
+      <input type="date" required><br><br>
+
+      <label>Mensaje especial (opcional):</label><br>
+      <textarea placeholder="Escribe tu mensaje aquí "></textarea><br><br>
+
+      <label>Dirección de entrega:</label><br>
+      <input type="text" id="direccion" placeholder="Calle, Número, Colonia, Ciudad" required><br><br>
+
+      <label>Método de pago:</label><br>
+      <select id="metodo-pago" required>
+        <option value="">-- Selecciona una opción --</option>
+        <option value="transferencia">Transferencia bancaria </option>
+        <option value="tarjeta">Tarjeta de crédito / débito </option>
+      </select><br><br>
+
+      <!-- CAMPOS DINÁMICOS DE PAGO -->
+      <div id="campos-pago"></div>
+
+      <label>Nivel de satisfacción con tu compra:</label><br>
+      <input type="range" min="0" max="10" value="5" id="rango">
+      <span id="valorRango">5</span>/10<br><br>
+
+      <button type="submit" class="boton">Enviar Pedido </button>
+      <!-- BOTÓN DE AYUDA -->
+      <div style="text-align: center; margin-top: 12px;">
+        <a href="https://wa.me/525541009700"
+          target="_blank"
+          class="boton"
+          style="display: inline-block; text-decoration: none;">
+          ¿Necesitas ayuda? 
+        </a>
+      </div>
+    </form>
+  </section>
+
+  <footer>
+    <p>©️ 2025 Regalos Paulina - Aviso de privacidad</p>
+  </footer>
+
+  <script>
+  // Función para mostrar el carrito
+  function mostrarCarrito() {
+    const carritoGuardado = JSON.parse(localStorage.getItem('carrito')) || [];
+    const contenedor = document.getElementById('productos-carrito');
+    contenedor.innerHTML = "";
+
+    if (carritoGuardado.length === 0) {
+      contenedor.innerHTML = "<p>No has agregado productos al carrito </p>";
+    } else {
+      let total = 0;
+      carritoGuardado.forEach((item, index) => {
+        const precioNum = parseInt(item.precio.replace(/\D/g, ""));
+        total += precioNum;
+
+        contenedor.innerHTML += `
+          <div class="producto">
+            <img src="${item.imagen}" class="img-carrito" alt="${item.nombre}">
+            <h4>${item.nombre}</h4>
+            <p>${item.precio}</p>
+            ${item.mensaje ? `<p> "${item.mensaje}"</p>` : ""}
+            <button class="quitar-btn" data-index="${index}">❌</button>
+          </div>
+        `;
+      });
+      contenedor.innerHTML += `<h3>Total: $${total} MXN </h3>`;
+
+      // Agregar funcionalidad para quitar producto
+      const botonesQuitar = document.querySelectorAll('.quitar-btn');
+      botonesQuitar.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const index = btn.getAttribute('data-index');
+          carritoGuardado.splice(index, 1);
+          localStorage.setItem('carrito', JSON.stringify(carritoGuardado));
+          mostrarCarrito();
+        });
+      });
+    }
+  }
+
+  // Ejecutar al cargar la página
+  window.addEventListener('DOMContentLoaded', () => {
+    mostrarCarrito();
+
+    const rango = document.getElementById("rango");
+    const valorRango = document.getElementById("valorRango");
+    rango.addEventListener("input", () => {
+      valorRango.textContent = rango.value;
+    });
+  });
+
+  // Mostrar campos de pago según método
+  const metodoPago = document.getElementById("metodo-pago");
+  const camposPago = document.getElementById("campos-pago");
+
+  metodoPago.addEventListener("change", () => {
+    const metodo = metodoPago.value;
+    camposPago.innerHTML = "";
+
+    if (metodo === "transferencia") {
+      camposPago.innerHTML = `
+        <h3> Datos para Transferencia Bancaria</h3>
+        <label> Nombre del beneficiario:</label><br>
+        <input type="text" placeholder="Ej. Paulina García"><br><br>
+
+        <label> Banco:</label><br>
+        <input type="text" placeholder="Ej. BBVA, Santander..."><br><br>
+
+        <label> Número de cuenta / CLABE:</label><br>
+        <input type="text" placeholder="Ej. 012345678901234567"><br><br>
+      `;
+    } 
+    else if (metodo === "tarjeta") {
+      camposPago.innerHTML = `
+        <h3> Pago con Tarjeta</h3>
+        <label> Nombre del titular:</label><br>
+        <input type="text" placeholder="Ej. Paulina García"><br><br>
+
+        <label> Número de tarjeta:</label><br>
+        <input type="text" maxlength="16" placeholder="1234 5678 9012 3456"><br><br>
+
+        <label> Fecha de expiración:</label><br>
+        <input type="month"><br><br>
+
+        <label> CVV:</label><br>
+        <input type="password" maxlength="3" placeholder="***"><br><br>
+      `;
+    }
+  });
+
+  // Enviar pedido con resumen estilo Mercado Libre
+  document.getElementById("form-pedido").addEventListener("submit", (e) => {
+    e.preventDefault();
+
+    const nombre = e.target.querySelector('input[type="text"]').value;
+    const fecha = e.target.querySelector('input[type="date"]').value;
+    const mensaje = e.target.querySelector('textarea').value;
+    const metodo = document.getElementById("metodo-pago").value;
+    const direccion = document.getElementById("direccion").value;
+    const carritoGuardado = JSON.parse(localStorage.getItem('carrito')) || [];
+
+    if(carritoGuardado.length === 0){
+      alert("Tu carrito está vacío");
+      return;
+    }
+
+    // Calcular total
+    let total = 0;
+    carritoGuardado.forEach(item => {
+      const precioNum = parseInt(item.precio.replace(/\D/g, ""));
+      total += precioNum;
+    });
+
+    // Crear resumen estilo Mercado Libre
+    let resumen = `✅ Pedido confirmado!\n\n`;
+    resumen += `Nombre: ${nombre}\n`;
+    resumen += `Fecha: ${fecha}\n`;
+    resumen += `Dirección de entrega: ${direccion}\n`;
+    resumen += `Método de pago: ${metodo}\n\n`;
+    resumen += `Productos:\n`;
+
+    carritoGuardado.forEach(item => {
+      resumen += `- ${item.nombre} | ${item.precio}`;
+      if(item.mensaje) resumen += ` | Mensaje: "${item.mensaje}"`;
+      resumen += "\n";
+    });
+
+    resumen += `\nTotal: $${total} MXN`;
+
+    alert(resumen);
+
+    // Limpiar carrito
+    localStorage.removeItem("carrito");
+    mostrarCarrito();
+    e.target.reset();
+    camposPago.innerHTML = "";
+  });
+  </script>
+</body>
+</html>
