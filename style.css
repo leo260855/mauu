@@ -5,7 +5,7 @@ body {
     padding: 0;
 }
 
-/* cabezanini */
+/* cabeza */
 header {
     background: linear-gradient(135deg, #ffb6b9, #ff8787);
     color: white;
@@ -17,7 +17,7 @@ header {
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
 }
 
-/* titulin con rebotin */
+/* titulo y rebote*/
 .titulo-principal {
     font-family: 'Baloo 2', cursive;
     font-size: 4em;
@@ -93,7 +93,7 @@ img:hover {
     transform: scale(1.05);
 }
 
-/* Línea divisora */
+
 .divider {
     width: 80%;
     height: 3px;
@@ -203,7 +203,7 @@ form {
   max-width: 400px;
 }
 
-/* === CATÁLOGO === */
+/* catalogoi*/
 .catalogo {
   display: flex;
   flex-wrap: wrap;
@@ -244,7 +244,7 @@ form {
   color: #555;
 }
 
-/* === MENÚ DE NAVEGACIÓN === */
+/* menu de navegacion*/
 nav {
     margin-top: 20px;
 }
@@ -292,22 +292,19 @@ nav a:hover {
   position: relative;
 }
 
-/* cuando pasas el mause se halsa y se hace mas brillantini */
+
 .producto:hover {
   transform: translateY(-8px) rotate(1deg);
   box-shadow:
     8px 8px 0 #ff4d8f,
     0 10px 20px rgba(255, 128, 171, 0.8);
 }
-/* Imagen principal de cada categoría (la grande) */
-
-
 
 /* Imagen */
 .producto img {
   width: 45%;
-  height: auto;                    /* SE VE COMPLETA */
-  object-fit: contain;             /* NO se recorta */
+  height: auto;                 
+  object-fit: contain;            
   border-radius: 20px;
   padding: 5px;
   background: #fff;
@@ -495,7 +492,7 @@ nav a:hover {
     margin-bottom: 25px;
 }
 
-    /* --- prodcutos horizontales --- */
+    /*  prodcutos horizontales  */
     #productos-carrito {
       display: flex;
       flex-wrap: wrap;
@@ -611,12 +608,7 @@ nav a:hover {
       accent-color: #ff66b2;
     }
 
-
-
-
-
-
-    /* === ESTILOS GENERALES === */
+    /* estilos generales*/
 body {
   font-family: "Baloo 2", sans-serif;
   background: linear-gradient(135deg, #fce4ec, #f8bbd0);
@@ -625,7 +617,7 @@ body {
   padding: 0;
 }
 
-/* === ENCABEZADO === */
+/* encabezado */
 header {
   background-color: #e91e63;
   color: white;
@@ -644,7 +636,7 @@ header p {
   font-size: 1.1em;
 }
 
-/* === CONTENIDO PRINCIPAL === */
+/* contenido principal */
 main {
   background-color: white;
   max-width: 900px;
@@ -677,7 +669,6 @@ main li {
   margin-bottom: 5px;
 }
 
-/* === Button DE REGRESO === */
 .btn {
   display: inline-block;
   background-color: #e91e63;
@@ -692,7 +683,6 @@ main li {
   background-color: #ad1457;
 }
 
-/* === PIE DE PÁGINA === */
 footer {
   text-align: center;
   background-color: #f8bbd0;
@@ -717,11 +707,6 @@ footer {
     padding: 8px 18px;
   }
 }
-
-
-
-
-
 
     body {
       font-family: "Comic Sans MS", cursive;
@@ -832,27 +817,22 @@ footer {
     height: 120px;
   }
 }
+
 /* --- Ajuste de menú en móviles --- */
 @media (max-width: 600px) {
   nav {
     display: flex;
-    flex-direction: column; /* Los enlaces uno debajo del otro */
+    flex-direction: column; 
     align-items: center;
-    gap: 10px; /* Espacio entre botones */
+    gap: 10px; 
   }
 
   nav a {
-    margin: 0; /* Quitar márgenes que provocan superposición */
-    width: 80%; /* Botones más anchos y uniformes */
+    margin: 0; 
+    width: 80%; 
     text-align: center;
   }
 }
-
-
-
-
-
-
 
 #ubicacion {
   text-align: center;
@@ -917,17 +897,14 @@ footer {
   color: #ff3f8f;
   text-decoration: underline;
 }
-/* Footer más pequeño y que se mueva con la página */
+
 footer {
-  font-size: 0.8rem;       /* Un poquito más pequeño */
-  padding: 10px 0;         /* Menos alto */
+  font-size: 0.8rem;      
+  padding: 10px 0;        
   text-align: center;
-  background-color: #f2f2f2; /* Opcional: color suave */
+  background-color: #f2f2f2; 
   color: #333;
   border-top: 1px solid #ccc;
-  position: relative;      /* Esto hace que se mueva con la página */
+  position: relative;      
   width: 100%;
 }
-
-
-
